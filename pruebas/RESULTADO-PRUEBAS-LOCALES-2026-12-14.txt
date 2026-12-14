@@ -59,44 +59,36 @@ T7 muerte entre publicar y registrar
   ok   recuperador adquiere (token 2)
   ok   recuperador ve la orden registrada: no duplica
 REGRESION 3/4: errores de comunicacion (fallar cerrado)
-  ok   remoto inalcanzable: adquirir /tmp/tmp.YRC9dtUVm7/no-existe.git x o 60 -> exit 3
-  ok   remoto inalcanzable: renovar /tmp/tmp.YRC9dtUVm7/no-existe.git x o 1 60 -> exit 3
-  ok   remoto inalcanzable: liberar /tmp/tmp.YRC9dtUVm7/no-existe.git x o 1 -> exit 3
-  ok   remoto inalcanzable: leer /tmp/tmp.YRC9dtUVm7/no-existe.git x -> exit 3
+  ok   remoto inalcanzable: adquirir /var/folders/vn/y0prq8xn5qs6qc8s3c1ggl000000gn/T/tmp.x9ooMQwWmB/no-existe.git x o 60 -> exit 3
+  ok   remoto inalcanzable: renovar /var/folders/vn/y0prq8xn5qs6qc8s3c1ggl000000gn/T/tmp.x9ooMQwWmB/no-existe.git x o 1 60 -> exit 3
+  ok   remoto inalcanzable: liberar /var/folders/vn/y0prq8xn5qs6qc8s3c1ggl000000gn/T/tmp.x9ooMQwWmB/no-existe.git x o 1 -> exit 3
+  ok   remoto inalcanzable: leer /var/folders/vn/y0prq8xn5qs6qc8s3c1ggl000000gn/T/tmp.x9ooMQwWmB/no-existe.git x -> exit 3
   ok   remoto inalcanzable: publicar -> exit 3
   ok   consulta colgada: plazo maximo y exit 3
   ok   dentro del plazo (< 10 s)
 T8 + REGRESION 4: parada fallando cerrado
-fatal: expected 'acknowledgments', received 'packfile'
-warning: push negotiation failed; proceeding anyway with push
   ok   con PARADA no se publica (exit 4)
   ok   vigilar detecta la parada
   ok   deteccion en menos de 120 s
-fatal: --negotiate-only needs one or more --negotiation-tip=*
-warning: push negotiation failed; proceeding anyway with push
   ok   reanudar limpia la parada
   ok   estado con remoto inalcanzable = NO CONSULTABLE (3)
   ok   vigilar con remoto inalcanzable se detiene (3)
   ok   no poder consultar la parada: NO se publica (exit 3)
 REGRESION 4: interrupcion efectiva de una tarea en ejecucion
-fatal: expected 'acknowledgments', received 'packfile'
-warning: push negotiation failed; proceeding anyway with push
   ok   tarea interrumpida por la parada (exit 5)
   ok   en menos de 15 s
   ok   el proceso de la tarea ya no existe
-fatal: --negotiate-only needs one or more --negotiation-tip=*
-warning: push negotiation failed; proceeding anyway with push
   ok   si no se puede consultar, la tarea se interrumpe (exit 3)
   ok   y el proceso muere
 REGRESION 5: consumo con datos invalidos
   ok   entrada con cuota baja
   ok   entrada rechaza dato invalido/ausente/desactualizado [16;4;71.26]
-  ok   entrada rechaza dato invalido/ausente/desactualizado [16;;71.26;1797283692]
-  ok   entrada rechaza dato invalido/ausente/desactualizado [abc;4;71.26;1797283692]
-  ok   entrada rechaza dato invalido/ausente/desactualizado [16;4;-1;1797283692]
-  ok   entrada rechaza dato invalido/ausente/desactualizado [120;4;71.26;1797283692]
-  ok   entrada rechaza dato invalido/ausente/desactualizado [16;4;71.26;1797280092]
-  ok   entrada rechaza dato invalido/ausente/desactualizado [16;4;71.26;1797287292]
+  ok   entrada rechaza dato invalido/ausente/desactualizado [16;;71.26;1797285266]
+  ok   entrada rechaza dato invalido/ausente/desactualizado [abc;4;71.26;1797285266]
+  ok   entrada rechaza dato invalido/ausente/desactualizado [16;4;-1;1797285266]
+  ok   entrada rechaza dato invalido/ausente/desactualizado [120;4;71.26;1797285266]
+  ok   entrada rechaza dato invalido/ausente/desactualizado [16;4;71.26;1797281666]
+  ok   entrada rechaza dato invalido/ausente/desactualizado [16;4;71.26;1797288866]
   ok   entrada rechaza dato invalido/ausente/desactualizado []
   ok   no entra: 5h>40
   ok   no entra: semanal>60
