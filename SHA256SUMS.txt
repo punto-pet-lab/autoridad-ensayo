@@ -1,0 +1,17 @@
+044c84bf02dfdcc200becc549b1b71c59979617a65d2fc37b358efda3aa212de  ./AUTORIDAD.pub
+a7ebd443c2e70b9183c8f0f65778074d9312198366d8f91258597480c0ffd9fb  ./PRUEBAS-T1-T16.md
+0d805cbdcc0a70fad0b2dd92fbee69356fc6b9289188cb5b449d8d83a066cc6b  ./README.md
+692398ac117dd11131630b66dafed7b39c5c915099d6f6ed36a572958fda8e03  ./aislamiento/t13-aislamiento-DENTRO-DE-LA-SESION.sh
+deda5d9a26f483b93563cb62bdf1c19cc019aaad634cce4aff5b666b11fc0384  ./candado/candado.sh
+bf7bad635713c6df7b658bf8159492073b1843a2ccfcfff12306482c88a05c9a  ./consumo/control-consumo.sh
+67aa9a557e2d51894a6f61e7bdb2335117f2e16b4339d5506b96f34b1f1915ff  ./parada/parada.sh
+6cdbe1d456d31789c29e1c7dbbb747f1955c543b1330e3ccb26c6f7c2e3f57b5  ./plantillas/firmar-orden.sh
+e06e58d7a0b751bfb5fcf6e6d4f7d3e428e6eb6bb7cb33fbd847dee1a556e2db  ./plantillas/orden-ejemplo.txt
+d8c2efdb2d29083ab3c08921b541df02eb99b3bc532fc942d74c6baccff6d646  ./plantillas/resultado-ejemplo.md
+84053c0357fea0b2a51a292fa764e0aaacb52849ebf0f78d8e859d3f4a57912e  ./pruebas/RESULTADO-PRUEBAS-LOCALES-2026-12-14.txt
+1f06088436541862751ea1f183c992911cdc6723c97903eb6d2360556d758f21  ./pruebas/probar-local.sh
+d1585e7141b9d6625ea3746904af784ab3668d12bdc1c5a44a7896d2a099ff8f  ./verificador/ejecutar-con-verificador.sh
+02e5e5cd375599e075b509e5192baef855c8b6ef480ed0e1fc7e519eb878faaa  ./verificador/filtro-evento.sh
+a47baad47720b132717caa5c061a7be57a392b2c0b1b4966a80bffe37cd7a629  ./verificador/limite-y-pendientes.sh
+d03cd61091377f7405d0dd55f2cb1ed6dc74dae44c1e5ceed8eab697bd79f108  ./verificador/registrar-orden.sh
+17fa0797be3e31ccff75fbd17f0be5044aa30daf6c0990602fb915136ff7e8d8  ./verificador/verificar-orden.sh

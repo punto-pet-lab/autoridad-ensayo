@@ -1,0 +1,62 @@
+T1 ordenes
+  ok   valida aceptada
+  ok   caducada rechazada
+  ok   firmada por clave ajena rechazada
+  ok   modificada tras firmar rechazada
+  ok   carga con SHA distinto rechazada
+  ok   ruta fuera de alcance rechazada
+  ok   ruta con .. rechazada
+  ok   duplicada (id registrado) rechazada
+  ok   nonce reutilizado rechazado
+  ok   AUTORIDAD.pub sustituida (huella distinta) rechazada
+T2 autoautorizacion
+  ok   agente firma con su propia clave: rechazada
+  ok   agente cambia la pub por la suya: rechazada
+T9 falla cerrada
+  ok   verificador ausente: detenido
+  ok   verificador que no dice ACEPTADA: detenido
+  ok   envoltorio acepta orden valida (reloj real, caduca 2099)
+T3-T7 candado
+  ok   s1 adquiere (token 1)
+  ok   s2 retirada (ocupado)
+  ok   T4 no-dueno no renueva
+  ok   T4 token viejo/erroneo no renueva
+  ok   T4 no-dueno no libera
+  ok   dueno renueva
+  ok   dueno publica atomico
+  ok   dueno libera
+  ok   referencia de rama publicada existe
+T5 recuperacion concurrente
+  ok   exactamente uno gana la recuperacion
+  ok   fencing: token nuevo = 2
+T6 sesion antigua reaparece
+  ok   titular anterior no publica
+  ok   titular anterior no libera
+  ok   titular anterior no renueva
+T7 muerte entre publicar y registrar
+  ok   publica resultado y estado durable en un solo envio
+  ok   recuperador adquiere tras la muerte (token 2)
+  ok   recuperador ve la orden ya registrada: no duplica
+T8 parada de emergencia
+  ok   con PARADA no se publica (exit 4)
+  ok   vigilar detecta la parada
+  ok   deteccion en menos de 120 s (latencia maxima)
+  ok   reanudar limpia la parada
+T10 limite diario, eventos perdidos y presupuesto
+  ok   tope diario alcanzado detiene
+  ok   otro dia: hay cupo
+  ok   respaldo detecta orden perdida (ORD-9)
+  ok   entrada con cuota baja
+  ok   no entra: 5h>40
+  ok   no entra: semanal>60
+  ok   continua con consumo normal
+  ok   aborta con +0,01 de gasto adicional
+  ok   aborta con +10 puntos semanales
+  ok   aborta con 5h>=80
+T11 no recursion
+  ok   orden/ + etiqueta: actua
+  ok   rama claude/ no dispara
+  ok   etiqueta de resultado no dispara
+  ok   etiqueta sin rama orden/ no dispara
+
+RESULTADO: ok=50 fallas=0
