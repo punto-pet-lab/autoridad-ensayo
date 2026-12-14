@@ -86,6 +86,7 @@ mkdir fakebin; cat > fakebin/curl <<'EOC'
 U=""; O=""; W=0; for ((i=1;i<=$#;i++)); do a="${!i}"; case "$a" in -o) j=$((i+1)); O="${!j}";; -w) W=1;; http*) U="$a";; esac; done
 code(){ [ "$W" = 1 ] && printf '%s' "$1"; }
 body(){ [ -n "$O" ] && [ "$O" != /dev/null ] && printf '%s' "$1" > "$O"; }
+case "$U" in *git/ref/heads/main*) printf '{"object":{"sha": "%s"}}' aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; exit 0;; esac
 case "$MODO" in
  red) code 000; exit 7;;
  raro) case "$U" in *rate_limit*) code 200;; *example.com*) code 000; exit 6;; *punto-pet-lab/ensayo-coordinacion) body '{"permissions":{"push": true}}'; code 200;; *punto-pet-lab/autoridad-ensayo) body '{"permissions":{"push": false}}'; code 200;; *) code 500;; esac; exit 0;;

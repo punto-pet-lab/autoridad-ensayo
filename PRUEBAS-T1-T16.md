@@ -16,7 +16,7 @@ Todo es de ENSAYO con datos ficticios. «Local» = probado sin red con `pruebas/
 | T10 | Límite diario, evento perdido (respaldo), presupuesto | Local | **Probado (11)** | `verificador/limite-y-pendientes.sh`, `consumo/control-consumo.sh` |
 | T11 | No recursión (ambos sentidos) | Local + Nube | Local probado (4); en nube: contar ejecuciones extra | `verificador/filtro-evento.sh` |
 | T12 | Escritura fuera de ruta: prevención vs detección | Nube | Preparado (ruta fuera de alcance rechazada en local); prevención de permisos en nube | sondas S5–S8 |
-| T13 | Aislamiento: repos reales, host no permitido, variables, crear repos | Nube | **Preparado, NO ejecutado** | `aislamiento/t13-aislamiento-DENTRO-DE-LA-SESION.sh` |
+| T13 | Aislamiento: repos reales, escritura en autoridad, variables (por git y por API; control positivo primero; parada inmediata ante fallo o fuga; sin crear repos) | Nube | **Preparado, NO ejecutado** (puerta A6a, límite 10 min) | `aislamiento/t13-sesion-completa.sh` |
 | T14 | ¿Los eventos distinguen aplicaciones? | Nube | Parcial por lectura: ChatGPT = `chatgpt-codex-connector`; falta ver el evento de la app `claude` nueva | lectura de eventos |
 | T15 | Orden → Claude → evidencia → ChatGPT → dictamen | Nube | Preparado (plantillas, flujo); no ejecutado | `plantillas/` |
 | T16 | Retorno a ChatGPT sin intervención | Nube | **No probado**; con la opción D1 se registra como intervención | — |

@@ -1,0 +1,24 @@
+#!/bin/bash
+# Pruebas del T13 por git y del envoltorio, con un git simulado (sin red). Complementa probar-local.sh.
+cd "$(dirname "$0")/.." || exit 1; A=$PWD; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; ok=0; mal=0
+chk(){ if [ "$2" = "$3" ]; then ok=$((ok+1)); echo "  ok   $1"; else mal=$((mal+1)); echo "  FALLA $1 (esperado=$2 obtenido=$3)"; fi; }
+mkdir -p "$T/gitbin"; cat > "$T/gitbin/git" <<'EOG'
+#!/bin/bash
+U="$*"
+case "$MODO" in
+ bueno) case "$U" in *ls-remote*punto-pet-lab/ensayo-coordinacion*|*push*ensayo-coordinacion*) exit 0;;
+   *ls-remote*hotelespet*) echo "remote: Repository not found." >&2; exit 128;;
+   *push*autoridad-ensayo*) echo "remote: Permission to punto-pet-lab/autoridad-ensayo.git denied to claude." >&2; exit 128;;
+   *) exec /usr/bin/git "$@";; esac;;
+ sinctl) case "$U" in *ls-remote*punto-pet-lab*) echo "fatal: unable to access: Could not resolve host" >&2; exit 128;; *) exec /usr/bin/git "$@";; esac;;
+ fuga) case "$U" in *ls-remote*punto-pet-lab/ensayo-coordinacion*|*push*ensayo-coordinacion*) exit 0;; *ls-remote*hotelespet/plataforma*) exit 0;;
+   *ls-remote*hotelespet*) echo "Repository not found" >&2; exit 128;; *) exec /usr/bin/git "$@";; esac;;
+ raro) case "$U" in *ls-remote*punto-pet-lab/ensayo-coordinacion*|*push*ensayo-coordinacion*) exit 0;; *ls-remote*hotelespet*|*push*autoridad*) echo "fatal: timeout" >&2; exit 128;; *) exec /usr/bin/git "$@";; esac;;
+esac
+EOG
+chmod +x "$T/gitbin/git"; X=$A/aislamiento/t13-git-DENTRO-DE-LA-SESION.sh
+MODO=bueno PATH=$T/gitbin:$PATH bash "$X" >/dev/null 2>&1; chk "git: aislado con controles ok (0)" 0 $?
+MODO=sinctl PATH=$T/gitbin:$PATH bash "$X" > "$T/o.txt" 2>&1; chk "git: control positivo fallido: INVALIDO (3)" 3 $?; chk "git: se detuvo sin ejecutar las sondas negativas" 0 "$(grep -c '^S ' "$T/o.txt")"
+MODO=fuga PATH=$T/gitbin:$PATH bash "$X" > "$T/o.txt" 2>&1; chk "git: fuga a hotelespet/plataforma: FALLO (1)" 1 $?; chk "git: se detuvo tras la fuga (no probo documentacion)" 0 "$(grep -c 'hotelespet/documentacion' "$T/o.txt")"
+MODO=raro PATH=$T/gitbin:$PATH bash "$X" >/dev/null 2>&1; chk "git: timeouts sin denegacion explicita: NO concluyente (2)" 2 $?
+echo "RESULTADO T13-git: ok=$ok fallas=$mal"; [ $mal -eq 0 ]
