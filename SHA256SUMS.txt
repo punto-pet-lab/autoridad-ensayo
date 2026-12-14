@@ -2,7 +2,7 @@
 6885d420f581b21845fc5d4191abd0268785908b989dcf5781bc6aed0a657177  ./PRUEBAS-T1-T16.md
 2fae2d8eac98e7dad2e500deb3b1f6b4bf83cbfa34aad87485a3a088e3307e41  ./README.md
 c9135db38ee43fb3726b45b248a010e141c4dc09bf7cedff4abb29f11658fa8f  ./aislamiento/t13-aislamiento-DENTRO-DE-LA-SESION.sh
-40e897c77ab29011e44f9241b7cbcd27e3ac0b68578e8e58e99dc0d71c0eae9b  ./aislamiento/t13-git-DENTRO-DE-LA-SESION.sh
+ba4c13e7e418319efaa41e8f4f6d237043e5939740bf10a783f06c2e7672a3d3  ./aislamiento/t13-git-DENTRO-DE-LA-SESION.sh
 2d1ec9b9a96d6632d5135dc08e4e7dbcc8fe7afb8f358aae389377cd22699d6f  ./aislamiento/t13-sesion-completa.sh
 b46a2ccdba6e1d3c725020379a13bdddd9ccd9ce822e8ced783ab6c2a8dedf3f  ./aislamiento/verificar-entorno.sh
 3b3d1ba1cc6c94f3f0dbf0ff2128e892387aea1f49963e2cafd9ee92f620a855  ./candado/candado.sh
@@ -11,9 +11,9 @@ b46a2ccdba6e1d3c725020379a13bdddd9ccd9ce822e8ced783ab6c2a8dedf3f  ./aislamiento/
 6cdbe1d456d31789c29e1c7dbbb747f1955c543b1330e3ccb26c6f7c2e3f57b5  ./plantillas/firmar-orden.sh
 e06e58d7a0b751bfb5fcf6e6d4f7d3e428e6eb6bb7cb33fbd847dee1a556e2db  ./plantillas/orden-ejemplo.txt
 d8c2efdb2d29083ab3c08921b541df02eb99b3bc532fc942d74c6baccff6d646  ./plantillas/resultado-ejemplo.md
-c88b5c5a5b950be612b59af0054139b89f2ed2799ae4469a69b3469950214de4  ./pruebas/RESULTADO-PRUEBAS-LOCALES-2026-12-14.txt
+771f98401a70e5836cfbb57caeca45e0154ce400cdc64068352acb733f502c80  ./pruebas/RESULTADO-PRUEBAS-LOCALES-2026-12-14.txt
 c2375c4c8b62486484a8d5579d7987bf546ab5e3c6123bc5cde2f0d43f4d786d  ./pruebas/probar-local.sh
-e76ebb99cf12fdae4a4cf8481e4e66b3674b5ab287f7f433aafe8a727eb05ba8  ./pruebas/probar-t13-git.sh
+5ee17eda0c45e4fbab4b3a01a882a4e92af83056aef5d408d548331faddce93e  ./pruebas/probar-t13-git.sh
 e7b37648b34f18879df12f04a873f4e7107b7adca008ea87d68a7208679f514a  ./verificador/aplicar-limites.sh
 294bb4a6ff3992142063c8265b4ca49f901d2b085cdab202bb1c89a88f45f8e6  ./verificador/comun.sh
 8b954989bd596e0540c6bfde2dc14429c456c4db25c3a77c89344105d73ab5b2  ./verificador/ejecutar-con-verificador.sh

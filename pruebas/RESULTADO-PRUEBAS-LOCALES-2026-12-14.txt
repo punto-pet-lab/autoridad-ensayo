@@ -59,10 +59,10 @@ T7 muerte entre publicar y registrar
   ok   recuperador adquiere (token 2)
   ok   recuperador ve la orden registrada: no duplica
 REGRESION 3/4: errores de comunicacion (fallar cerrado)
-  ok   remoto inalcanzable: adquirir /var/folders/vn/y0prq8xn5qs6qc8s3c1ggl000000gn/T/tmp.YnVaPdRWJs/no-existe.git x o 60 -> exit 3
-  ok   remoto inalcanzable: renovar /var/folders/vn/y0prq8xn5qs6qc8s3c1ggl000000gn/T/tmp.YnVaPdRWJs/no-existe.git x o 1 60 -> exit 3
-  ok   remoto inalcanzable: liberar /var/folders/vn/y0prq8xn5qs6qc8s3c1ggl000000gn/T/tmp.YnVaPdRWJs/no-existe.git x o 1 -> exit 3
-  ok   remoto inalcanzable: leer /var/folders/vn/y0prq8xn5qs6qc8s3c1ggl000000gn/T/tmp.YnVaPdRWJs/no-existe.git x -> exit 3
+  ok   remoto inalcanzable: adquirir /var/folders/vn/y0prq8xn5qs6qc8s3c1ggl000000gn/T/tmp.ec8I8nR8Nk/no-existe.git x o 60 -> exit 3
+  ok   remoto inalcanzable: renovar /var/folders/vn/y0prq8xn5qs6qc8s3c1ggl000000gn/T/tmp.ec8I8nR8Nk/no-existe.git x o 1 60 -> exit 3
+  ok   remoto inalcanzable: liberar /var/folders/vn/y0prq8xn5qs6qc8s3c1ggl000000gn/T/tmp.ec8I8nR8Nk/no-existe.git x o 1 -> exit 3
+  ok   remoto inalcanzable: leer /var/folders/vn/y0prq8xn5qs6qc8s3c1ggl000000gn/T/tmp.ec8I8nR8Nk/no-existe.git x -> exit 3
   ok   remoto inalcanzable: publicar -> exit 3
   ok   consulta colgada: plazo maximo y exit 3
   ok   dentro del plazo (< 10 s)
@@ -83,12 +83,12 @@ REGRESION 4: interrupcion efectiva de una tarea en ejecucion
 REGRESION 5: consumo con datos invalidos
   ok   entrada con cuota baja
   ok   entrada rechaza dato invalido/ausente/desactualizado [16;4;71.26]
-  ok   entrada rechaza dato invalido/ausente/desactualizado [16;;71.26;1797282512]
-  ok   entrada rechaza dato invalido/ausente/desactualizado [abc;4;71.26;1797282512]
-  ok   entrada rechaza dato invalido/ausente/desactualizado [16;4;-1;1797282512]
-  ok   entrada rechaza dato invalido/ausente/desactualizado [120;4;71.26;1797282512]
-  ok   entrada rechaza dato invalido/ausente/desactualizado [16;4;71.26;1797278912]
-  ok   entrada rechaza dato invalido/ausente/desactualizado [16;4;71.26;1797286112]
+  ok   entrada rechaza dato invalido/ausente/desactualizado [16;;71.26;1797283360]
+  ok   entrada rechaza dato invalido/ausente/desactualizado [abc;4;71.26;1797283360]
+  ok   entrada rechaza dato invalido/ausente/desactualizado [16;4;-1;1797283360]
+  ok   entrada rechaza dato invalido/ausente/desactualizado [120;4;71.26;1797283360]
+  ok   entrada rechaza dato invalido/ausente/desactualizado [16;4;71.26;1797279760]
+  ok   entrada rechaza dato invalido/ausente/desactualizado [16;4;71.26;1797286960]
   ok   entrada rechaza dato invalido/ausente/desactualizado []
   ok   no entra: 5h>40
   ok   no entra: semanal>60
