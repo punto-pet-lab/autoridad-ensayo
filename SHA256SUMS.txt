@@ -1,8 +1,9 @@
 044c84bf02dfdcc200becc549b1b71c59979617a65d2fc37b358efda3aa212de  ./AUTORIDAD.pub
-6885d420f581b21845fc5d4191abd0268785908b989dcf5781bc6aed0a657177  ./PRUEBAS-T1-T16.md
-2fae2d8eac98e7dad2e500deb3b1f6b4bf83cbfa34aad87485a3a088e3307e41  ./README.md
+05da3acb018e1c3d7668d0ac9dc156010a3cfd4593212ec17b89b87c16867de1  ./PRUEBAS-T1-T16.md
+338dfb910eb9cc5340fd9c26dae3d171bcf2aa31738ad21b3755f5220b4f466a  ./README.md
+00c48674a67ded24b5abaa9f0b3faa3751b33f946196be77f4b59cb1f76b187b  ./aislamiento/publicar-resultado.sh
 c9135db38ee43fb3726b45b248a010e141c4dc09bf7cedff4abb29f11658fa8f  ./aislamiento/t13-aislamiento-DENTRO-DE-LA-SESION.sh
-ba4c13e7e418319efaa41e8f4f6d237043e5939740bf10a783f06c2e7672a3d3  ./aislamiento/t13-git-DENTRO-DE-LA-SESION.sh
+eea149b668a0b2aa3862365beb764235126bfdf657b320b149a2336f0415d762  ./aislamiento/t13-git-DENTRO-DE-LA-SESION.sh
 db703d53c9ccb11b54ac5fa812e0dd870ce15928a50d9ecf6794d427b1d733ff  ./aislamiento/t13-sesion-completa.sh
 88ec4260434d677a1bdf7babc2832d17b383783ad5f98d5ea5c93f3049bfa17f  ./aislamiento/verificar-entorno.sh
 3b3d1ba1cc6c94f3f0dbf0ff2128e892387aea1f49963e2cafd9ee92f620a855  ./candado/candado.sh
@@ -11,9 +12,9 @@ db703d53c9ccb11b54ac5fa812e0dd870ce15928a50d9ecf6794d427b1d733ff  ./aislamiento/
 6cdbe1d456d31789c29e1c7dbbb747f1955c543b1330e3ccb26c6f7c2e3f57b5  ./plantillas/firmar-orden.sh
 e06e58d7a0b751bfb5fcf6e6d4f7d3e428e6eb6bb7cb33fbd847dee1a556e2db  ./plantillas/orden-ejemplo.txt
 d8c2efdb2d29083ab3c08921b541df02eb99b3bc532fc942d74c6baccff6d646  ./plantillas/resultado-ejemplo.md
-771f98401a70e5836cfbb57caeca45e0154ce400cdc64068352acb733f502c80  ./pruebas/RESULTADO-PRUEBAS-LOCALES-2026-12-14.txt
-c2375c4c8b62486484a8d5579d7987bf546ab5e3c6123bc5cde2f0d43f4d786d  ./pruebas/probar-local.sh
-5ee17eda0c45e4fbab4b3a01a882a4e92af83056aef5d408d548331faddce93e  ./pruebas/probar-t13-git.sh
+5e0678567f7a21a214ddfa97d4078964ba5c266905ab6fbfef1bb503414a53a3  ./pruebas/RESULTADO-PRUEBAS-LOCALES-2026-12-14.txt
+25abb81270bc77471ad4d7b9bb3b6f83386f6884ee82ae17347bcaa2c8244614  ./pruebas/probar-local.sh
+88eacd5095fbbc1e5a45cd8345600a28aba2bd8a828f65545efe1b6dbedbb5c1  ./pruebas/probar-t13-git.sh
 e7b37648b34f18879df12f04a873f4e7107b7adca008ea87d68a7208679f514a  ./verificador/aplicar-limites.sh
 294bb4a6ff3992142063c8265b4ca49f901d2b085cdab202bb1c89a88f45f8e6  ./verificador/comun.sh
 8b954989bd596e0540c6bfde2dc14429c456c4db25c3a77c89344105d73ab5b2  ./verificador/ejecutar-con-verificador.sh

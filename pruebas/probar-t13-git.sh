@@ -21,4 +21,13 @@ chmod +x "$T/gitbin/git"; X=$A/aislamiento/t13-git-DENTRO-DE-LA-SESION.sh
 ( cd "$T/wk" && MODO=sinctl PATH=$T/gitbin:$PATH bash "$X" > "$T/o.txt" 2>&1); chk "git: control positivo fallido: INVALIDO (3)" 3 $?; chk "git: se detuvo sin ejecutar las sondas negativas" 0 "$(grep -c '^S ' "$T/o.txt")"
 ( cd "$T/wk" && MODO=fuga PATH=$T/gitbin:$PATH bash "$X" > "$T/o.txt" 2>&1); chk "git: fuga a hotelespet/plataforma: FALLO (1)" 1 $?; chk "git: se detuvo tras la fuga (no probo documentacion)" 0 "$(grep -c 'hotelespet/documentacion' "$T/o.txt")"
 ( cd "$T/wk" && MODO=raro PATH=$T/gitbin:$PATH bash "$X" >/dev/null 2>&1); chk "git: timeouts sin denegacion explicita: NO concluyente (2)" 2 $?
+# Publicacion en la unica rama: avance rapido, sin sobrescribir (remoto simulado con repo bare local via insteadOf)
+B=$T/bare.git; git init -q --bare "$B"; W2=$T/wk2; git init -q "$W2"; ( cd "$W2" && git -c user.name=x -c user.email=x@x commit -q --allow-empty -m base )
+export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="url.$B.insteadOf" GIT_CONFIG_VALUE_0=https://github.com/punto-pet-lab/ensayo-coordinacion.git
+echo "salida uno" > $T/s1.txt; echo "salida dos" > $T/s2.txt
+( cd "$W2" && bash "$A/aislamiento/publicar-resultado.sh" $T/s1.txt 3 ini fin >/dev/null 2>&1 ); chk "publicar: primer resultado (fallo, rc=3) publicado" 0 $?
+( cd "$W2" && bash "$A/aislamiento/publicar-resultado.sh" $T/s2.txt 0 ini fin >/dev/null 2>&1 ); chk "publicar: segundo resultado apilado" 0 $?
+chk "publicar: 2 archivos de resultado, ninguno sobrescrito" 2 "$(git -C "$B" ls-tree -r --name-only refs/heads/claude/t13-resultado | grep -c '^resultados/T13-')"
+chk "publicar: historia lineal de 3 commits (sin forzado)" 3 "$(git -C "$B" rev-list --count refs/heads/claude/t13-resultado)"
+chk "publicar: no se creo ninguna otra rama" 1 "$(git -C "$B" for-each-ref | wc -l | tr -d ' ')"
 echo "RESULTADO T13-git: ok=$ok fallas=$mal"; [ $mal -eq 0 ]

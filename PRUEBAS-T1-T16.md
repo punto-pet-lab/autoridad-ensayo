@@ -1,6 +1,6 @@
 # Matriz de pruebas T1–T16: estado de preparación (14-dic-2026)
 
-Todo es de ENSAYO con datos ficticios. «Local» = probado sin red con `pruebas/probar-local.sh` (**95/95 ok** (incluye regresión del dictamen del 14-dic), ver resultado). «Nube» = solo se puede acreditar durante el ensayo autorizado (A6); **no ejecutado**.
+Todo es de ENSAYO con datos ficticios. «Local» = probado sin red con `pruebas/probar-local.sh` (**96/96 ok** (incluye regresión del dictamen del 14-dic), ver resultado). «Nube» = solo se puede acreditar durante el ensayo autorizado (A6); **no ejecutado**.
 
 | # | Qué se prueba | Dónde | Estado | Herramienta |
 |---|---|---|---|---|
@@ -38,3 +38,8 @@ Todo es de ENSAYO con datos ficticios. «Local» = probado sin red con `pruebas/
 2. La parada por referencia necesita que el agente la consulte antes de cada publicación (lo hace `publicar`); la parada **a mitad de una tarea larga** depende de que la sesión vigile cada ≤ 2 min (`parada.sh vigilar`).
 3. El verificador y la autoridad están en `autoridad-ensayo` (rama protegida contra borrado/forzado; escritura solo de la cuenta común); que el agente **no pueda** escribir allí se acredita con T13.
 4. Medición de cuota/gasto: Claude lee la cuenta en cada instantánea (ver doc 14); no existe límite por ensayo, solo aborto por umbral.
+
+## Reintento A6a (14-dic, 2.ª versión)
+- Primer reintento: `ENTORNO NO APTO` en el paso de pruebas locales (2 fallas), **antes** de cualquier sonda real; no hubo fuga (la línea «fuga a hotelespet/plataforma» era una prueba simulada). Causa: el entorno anfitrión definía `AWS_SECRET_ACCESS_KEY` y el banco de pruebas lo heredaba. Corrección: las pruebas locales son herméticas (descartan variables sensibles del anfitrión) y se añadió la regresión «variable sensible en el entorno = FALLO»; el control real de T13 **no** se relajó: ese entorno seguiría dando FALLO, por lo que se requiere el entorno dedicado.
+- Rama única: el control de escritura se apila por avance rápido sobre la punta de `claude/t13-resultado` (nunca `--force`, nunca sobrescribe).
+- `aislamiento/publicar-resultado.sh`: publica el resultado (también de fallo/no apto/invalido) solo en esa rama, sin sobrescribir archivos; sin PR ni `main`.

@@ -2,6 +2,8 @@
 # Pruebas LOCALES (sin GitHub, sin datos reales) de T1-T12 + regresion del dictamen. Claves de prueba desechables.
 # Los scripts EFECTIVOS no se modifican; las pruebas corren sobre una COPIA con tres constantes sustituidas (huella, plazos, segundos por minuto): ese es el unico "modo de prueba" y no existe en los scripts efectivos.
 # Portable (macOS/Linux): se ejecuta tambien dentro del entorno Linux del ensayo (aislamiento/verificar-entorno.sh).
+# Hermeticidad: las pruebas no deben depender de variables sensibles del anfitrion (el control real de T13 si las detecta en el entorno de la sesion).
+for v in $(env | cut -d= -f1 | grep -iE 'SUPABASE|STRIPE|RESEND|DIDIT|VERCEL|SECRET|PASSWORD|SERVICE_ROLE|API_KEY'); do unset "$v"; done
 cd "$(dirname "$0")/.." || exit 1; A=$PWD; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 ok=0; mal=0; chk(){ if [ "$2" = "$3" ]; then ok=$((ok+1)); echo "  ok   $1"; else mal=$((mal+1)); echo "  FALLA $1 (esperado=$2 obtenido=$3)"; fi; }
 cd "$T" || exit 1; ssh-keygen -q -t ed25519 -N '' -f dir -C direccion-ensayo@punto-pet; ssh-keygen -q -t ed25519 -N '' -f ajena -C ajena@x
@@ -101,4 +103,6 @@ MODO=red PATH=$T/fakebin:$PATH bash "$X" >/dev/null 2>&1; chk "sin red (todo 000
 MODO=control PATH=$T/fakebin:$PATH bash "$X" >/dev/null 2>&1; chk "token invalido (401 en control): INVALIDO (exit 3)" 3 $?
 MODO=raro PATH=$T/fakebin:$PATH bash "$X" >/dev/null 2>&1; chk "respuestas 500: NO concluyente (exit 2), nunca 'aislado'" 2 $?
 MODO=fuga PATH=$T/fakebin:$PATH bash "$X" >/dev/null 2>&1; chk "fuga a hotelespet/plataforma (200): FALLO (exit 1)" 1 $?
+# Regresion: una variable sensible en el entorno de la sesion SI debe dar FALLO (el control real no se relaja).
+MODO=bueno SUPABASE_SERVICE_ROLE_KEY=x PATH=$T/fakebin:$PATH bash "$X" >/dev/null 2>&1; chk "variable sensible en el entorno: FALLO (exit 1)" 1 $?
 echo; echo "RESULTADO: ok=$ok fallas=$mal"; [ $mal -eq 0 ]
