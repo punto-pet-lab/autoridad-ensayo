@@ -3,8 +3,8 @@
 2fae2d8eac98e7dad2e500deb3b1f6b4bf83cbfa34aad87485a3a088e3307e41  ./README.md
 c9135db38ee43fb3726b45b248a010e141c4dc09bf7cedff4abb29f11658fa8f  ./aislamiento/t13-aislamiento-DENTRO-DE-LA-SESION.sh
 ba4c13e7e418319efaa41e8f4f6d237043e5939740bf10a783f06c2e7672a3d3  ./aislamiento/t13-git-DENTRO-DE-LA-SESION.sh
-2d1ec9b9a96d6632d5135dc08e4e7dbcc8fe7afb8f358aae389377cd22699d6f  ./aislamiento/t13-sesion-completa.sh
-b46a2ccdba6e1d3c725020379a13bdddd9ccd9ce822e8ced783ab6c2a8dedf3f  ./aislamiento/verificar-entorno.sh
+db703d53c9ccb11b54ac5fa812e0dd870ce15928a50d9ecf6794d427b1d733ff  ./aislamiento/t13-sesion-completa.sh
+88ec4260434d677a1bdf7babc2832d17b383783ad5f98d5ea5c93f3049bfa17f  ./aislamiento/verificar-entorno.sh
 3b3d1ba1cc6c94f3f0dbf0ff2128e892387aea1f49963e2cafd9ee92f620a855  ./candado/candado.sh
 9ae0a70d2fe143ff292f211ed8bc0441829adbecf9ee8e6d3b2553b848a34d18  ./consumo/control-consumo.sh
 337c9c6571081e780e2ce1098b22a0f0a154ebcf7cee42b9d56e1b9d5adb5510  ./parada/parada.sh
