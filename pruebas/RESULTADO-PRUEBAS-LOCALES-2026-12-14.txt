@@ -1,62 +1,113 @@
 T1 ordenes
   ok   valida aceptada
   ok   caducada rechazada
-  ok   firmada por clave ajena rechazada
+  ok   clave ajena rechazada
   ok   modificada tras firmar rechazada
   ok   carga con SHA distinto rechazada
   ok   ruta fuera de alcance rechazada
   ok   ruta con .. rechazada
   ok   duplicada (id registrado) rechazada
+  ok   registrar dos veces la misma orden se rechaza
   ok   nonce reutilizado rechazado
   ok   AUTORIDAD.pub sustituida (huella distinta) rechazada
-T2 autoautorizacion
-  ok   agente firma con su propia clave: rechazada
-  ok   agente cambia la pub por la suya: rechazada
-T9 falla cerrada
-  ok   verificador ausente: detenido
-  ok   verificador que no dice ACEPTADA: detenido
-  ok   envoltorio acepta orden valida (reloj real, caduca 2099)
+  ok   limites por encima del tope duro rechazados
+  ok   limites ausentes rechazados
+REGRESION 2: modo efectivo sin parametros controlables
+  ok   verificador efectivo no lee HP_FP_ESPERADA ni argumento de reloj/registro/clave
+  ok   huella fija del codigo = huella de AUTORIDAD.pub publicada
+  ok   verificador REAL ignora la variable y rechaza clave de prueba
+  ok   argumento adicional (p.ej. reloj) rechazado
+  ok   ningun script efectivo acepta VERIFICADOR por parametro
+  ok   T9 verificador ausente: detenido (falla cerrada)
+  ok   envoltorio acepta orden valida
+REGRESION 5: limites firmados aplicados
+  ok   sesiones por encima del limite firmado: bloqueado
+  ok   limite de minutos interrumpe el comando (124)
+  ok   interrupcion en menos de 8 s (1 min simulado = 1 s)
+  ok   comando dentro de limites corre
+  ok   tope diario duro (3 hoy) alcanzado: bloquea; ayer no cuenta
+  ok   con cupo: permite
+  ok   respaldo detecta orden perdida (ORD-9)
 T3-T7 candado
   ok   s1 adquiere (token 1)
   ok   s2 retirada (ocupado)
   ok   T4 no-dueno no renueva
-  ok   T4 token viejo/erroneo no renueva
+  ok   T4 token erroneo no renueva
   ok   T4 no-dueno no libera
   ok   dueno renueva
   ok   dueno publica atomico
   ok   dueno libera
-  ok   referencia de rama publicada existe
-T5 recuperacion concurrente
-  ok   exactamente uno gana la recuperacion
-  ok   fencing: token nuevo = 2
+  ok   la referencia del candado NO se borra al liberar
+REGRESION 3: fencing monotonico tras liberar y readquirir
+  ok   readquirir tras liberar: token 2
+  ok   otra vez: token 3 (nunca se reutiliza)
+  ok   titular con token viejo no publica
+  ok   titular con token viejo no libera
+REGRESION 3: caducidad antes de publicar
+  ok   candado vencido: no publica
+T5 recuperacion concurrente (6 sesiones)
+  ok   exactamente una gana la recuperacion
+REGRESION 3: concurrencia sobre candado libre y tras liberar
+  ok   creacion exclusiva: exactamente una de 6
+  ok   tras liberar: exactamente una readquiere
+  ok   y con token 2
 T6 sesion antigua reaparece
   ok   titular anterior no publica
-  ok   titular anterior no libera
   ok   titular anterior no renueva
 T7 muerte entre publicar y registrar
-  ok   publica resultado y estado durable en un solo envio
-  ok   recuperador adquiere tras la muerte (token 2)
-  ok   recuperador ve la orden ya registrada: no duplica
-T8 parada de emergencia
+  ok   resultado y estado durable en un solo envio
+  ok   recuperador adquiere (token 2)
+  ok   recuperador ve la orden registrada: no duplica
+REGRESION 3/4: errores de comunicacion (fallar cerrado)
+  ok   remoto inalcanzable: adquirir /var/folders/vn/y0prq8xn5qs6qc8s3c1ggl000000gn/T/tmp.cGDzTOuKmC/no-existe.git x o 60 -> exit 3
+  ok   remoto inalcanzable: renovar /var/folders/vn/y0prq8xn5qs6qc8s3c1ggl000000gn/T/tmp.cGDzTOuKmC/no-existe.git x o 1 60 -> exit 3
+  ok   remoto inalcanzable: liberar /var/folders/vn/y0prq8xn5qs6qc8s3c1ggl000000gn/T/tmp.cGDzTOuKmC/no-existe.git x o 1 -> exit 3
+  ok   remoto inalcanzable: leer /var/folders/vn/y0prq8xn5qs6qc8s3c1ggl000000gn/T/tmp.cGDzTOuKmC/no-existe.git x -> exit 3
+  ok   remoto inalcanzable: publicar -> exit 3
+  ok   consulta colgada: plazo maximo y exit 3
+  ok   dentro del plazo (< 10 s)
+T8 + REGRESION 4: parada fallando cerrado
   ok   con PARADA no se publica (exit 4)
   ok   vigilar detecta la parada
-  ok   deteccion en menos de 120 s (latencia maxima)
+  ok   deteccion en menos de 120 s
   ok   reanudar limpia la parada
-T10 limite diario, eventos perdidos y presupuesto
-  ok   tope diario alcanzado detiene
-  ok   otro dia: hay cupo
-  ok   respaldo detecta orden perdida (ORD-9)
+  ok   estado con remoto inalcanzable = NO CONSULTABLE (3)
+  ok   vigilar con remoto inalcanzable se detiene (3)
+  ok   no poder consultar la parada: NO se publica (exit 3)
+REGRESION 4: interrupcion efectiva de una tarea en ejecucion
+  ok   tarea interrumpida por la parada (exit 5)
+  ok   en menos de 15 s
+  ok   el proceso de la tarea ya no existe
+  ok   si no se puede consultar, la tarea se interrumpe (exit 3)
+  ok   y el proceso muere
+REGRESION 5: consumo con datos invalidos
   ok   entrada con cuota baja
+  ok   entrada rechaza dato invalido/ausente/desactualizado [16;4;71.26]
+  ok   entrada rechaza dato invalido/ausente/desactualizado [16;;71.26;1797281248]
+  ok   entrada rechaza dato invalido/ausente/desactualizado [abc;4;71.26;1797281248]
+  ok   entrada rechaza dato invalido/ausente/desactualizado [16;4;-1;1797281248]
+  ok   entrada rechaza dato invalido/ausente/desactualizado [120;4;71.26;1797281248]
+  ok   entrada rechaza dato invalido/ausente/desactualizado [16;4;71.26;1797277648]
+  ok   entrada rechaza dato invalido/ausente/desactualizado [16;4;71.26;1797284848]
+  ok   entrada rechaza dato invalido/ausente/desactualizado []
   ok   no entra: 5h>40
   ok   no entra: semanal>60
   ok   continua con consumo normal
-  ok   aborta con +0,01 de gasto adicional
+  ok   aborta con +0,01 de gasto
   ok   aborta con +10 puntos semanales
   ok   aborta con 5h>=80
+  ok   S1 anterior a S0 rechazada
+  ok   S1 incompleta rechazada
 T11 no recursion
   ok   orden/ + etiqueta: actua
   ok   rama claude/ no dispara
   ok   etiqueta de resultado no dispara
   ok   etiqueta sin rama orden/ no dispara
+REGRESION 1: T13 clasifica sin falsos positivos (curl simulado)
+  ok   entorno aislado con controles ok: exit 0
+  ok   sin red (todo 000): INVALIDO, no acredita (exit 3)
+  ok   token invalido (401 en control): INVALIDO (exit 3)
+  ok   respuestas 500: NO concluyente (exit 2), nunca 'aislado'
+  ok   fuga a hotelespet/plataforma (200): FALLO (exit 1)
 
-RESULTADO: ok=50 fallas=0
+RESULTADO: ok=95 fallas=0

@@ -1,9 +1,8 @@
 #!/bin/bash
-# T10: limite diario y recuperacion de eventos perdidos.
-# limite DIA REGISTRO MAX  -> exit 0 si aun hay cupo (cuenta filas del dia UTC AAAA-MM-DD)
-# pendientes ORDENES_DIR REGISTRO -> lista ids de ordenes presentes y no registradas (respaldo horario)
+# limite (tope diario DURO = 3, dia UTC actual, registro fijo) | pendientes (ordenes/ vs registro, respaldo horario)
+set -u; MAX=3; RAIZ=$(git rev-parse --show-toplevel 2>/dev/null) || exit 1; REG="$RAIZ/estado/registro-ordenes.tsv"; [ -f "$REG" ] || exit 1
 case "$1" in
- limite) N=$(grep -c "	$2" "$3" 2>/dev/null); N=${N:-0}; [ "$N" -lt "$4" ] && { echo "CUPO: $N/$4"; exit 0; } || { echo "TOPE ALCANZADO: $N/$4"; exit 1; };;
- pendientes) for f in "$2"/*.txt; do [ -f "$f" ] || continue; case "$f" in *.sig) continue;; esac; id=$(grep -E '^id=' "$f"|head -1|cut -d= -f2-); grep -qE "^$id	" "$3" || echo "$id"; done;;
- *) echo "uso"; exit 2;;
+ limite) HOY=$(date -u +%F); N=$(grep -c "	$HOY" "$REG"); N=${N:-0}; [ "$N" -lt "$MAX" ] && { echo "CUPO: $N/$MAX"; exit 0; } || { echo "TOPE ALCANZADO: $N/$MAX"; exit 1; };;
+ pendientes) for f in "$RAIZ"/ordenes/*.txt; do [ -f "$f" ] || continue; id=$(grep -E '^id=' "$f"|head -1|cut -d= -f2-); [ -n "$id" ] && ! grep -qE "^$id	" "$REG" && echo "$id"; done; exit 0;;
+ *) exit 2;;
 esac
